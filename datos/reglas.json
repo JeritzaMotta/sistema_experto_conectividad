@@ -1,0 +1,1027 @@
+{
+  "version": 3,
+  "reglas": [
+    {
+      "id": "R1",
+      "nombre": "Falla aislada en un equipo",
+      "prioridad": 200,
+      "si": {
+        "alcance": "uno"
+      },
+      "entonces": {
+        "nivel_falla": "equipo"
+      },
+      "diagnostico": null,
+      "solucion": [],
+      "frecuencia": null
+    },
+    {
+      "id": "R2",
+      "nombre": "Falla a nivel de laboratorio",
+      "prioridad": 200,
+      "si": {
+        "alcance": "laboratorio"
+      },
+      "entonces": {
+        "nivel_falla": "laboratorio"
+      },
+      "diagnostico": null,
+      "solucion": [],
+      "frecuencia": null
+    },
+    {
+      "id": "R3",
+      "nombre": "Falla a nivel de campus",
+      "prioridad": 200,
+      "si": {
+        "alcance": "campus"
+      },
+      "entonces": {
+        "nivel_falla": "campus"
+      },
+      "diagnostico": null,
+      "solucion": [],
+      "frecuencia": null
+    },
+    {
+      "id": "R4",
+      "nombre": "Sin enlace físico en el equipo",
+      "prioridad": 200,
+      "si": {
+        "nivel_falla": "equipo",
+        "led_red": "apagado"
+      },
+      "entonces": {
+        "capa_fisica": "falla_enlace_equipo"
+      },
+      "diagnostico": null,
+      "solucion": [],
+      "frecuencia": null
+    },
+    {
+      "id": "R5",
+      "nombre": "Switch del laboratorio sin funcionamiento",
+      "prioridad": 200,
+      "si": {
+        "nivel_falla": "laboratorio",
+        "switch_luces": "apagadas"
+      },
+      "entonces": {
+        "capa_fisica": "falla_switch"
+      },
+      "diagnostico": null,
+      "solucion": [],
+      "frecuencia": null
+    },
+    {
+      "id": "R6",
+      "nombre": "Equipo sin respuesta del DHCP",
+      "prioridad": 200,
+      "si": {
+        "ip_equipo": "apipa"
+      },
+      "entonces": {
+        "direccionamiento": "sin_dhcp"
+      },
+      "diagnostico": null,
+      "solucion": [],
+      "frecuencia": null
+    },
+    {
+      "id": "R7",
+      "nombre": "Dirección IP duplicada",
+      "prioridad": 200,
+      "si": {
+        "ip_equipo": "conflicto"
+      },
+      "entonces": {
+        "direccionamiento": "ip_duplicada"
+      },
+      "diagnostico": null,
+      "solucion": [],
+      "frecuencia": null
+    },
+    {
+      "id": "R8",
+      "nombre": "Red local operativa",
+      "prioridad": 200,
+      "si": {
+        "ip_equipo": "valida",
+        "ping_gateway": "si"
+      },
+      "entonces": {
+        "red_local": "ok"
+      },
+      "diagnostico": null,
+      "solucion": [],
+      "frecuencia": null
+    },
+    {
+      "id": "R9",
+      "nombre": "Red local con falla",
+      "prioridad": 200,
+      "si": {
+        "ip_equipo": "valida",
+        "ping_gateway": "no"
+      },
+      "entonces": {
+        "red_local": "falla"
+      },
+      "diagnostico": null,
+      "solucion": [],
+      "frecuencia": null
+    },
+    {
+      "id": "R10",
+      "nombre": "Salida a internet operativa",
+      "prioridad": 200,
+      "si": {
+        "red_local": "ok",
+        "ping_externo": "si"
+      },
+      "entonces": {
+        "salida_internet": "ok"
+      },
+      "diagnostico": null,
+      "solucion": [],
+      "frecuencia": null
+    },
+    {
+      "id": "R11",
+      "nombre": "Sin salida a internet",
+      "prioridad": 200,
+      "si": {
+        "red_local": "ok",
+        "ping_externo": "no"
+      },
+      "entonces": {
+        "salida_internet": "falla"
+      },
+      "diagnostico": null,
+      "solucion": [],
+      "frecuencia": null
+    },
+    {
+      "id": "R12",
+      "nombre": "Resolución de nombres con falla",
+      "prioridad": 200,
+      "si": {
+        "salida_internet": "ok",
+        "resuelve_dns": "no"
+      },
+      "entonces": {
+        "resolucion_nombres": "falla"
+      },
+      "diagnostico": null,
+      "solucion": [],
+      "frecuencia": null
+    },
+    {
+      "id": "R13",
+      "nombre": "Resolución de nombres operativa",
+      "prioridad": 200,
+      "si": {
+        "salida_internet": "ok",
+        "resuelve_dns": "si"
+      },
+      "entonces": {
+        "resolucion_nombres": "ok"
+      },
+      "diagnostico": null,
+      "solucion": [],
+      "frecuencia": null
+    },
+    {
+      "id": "R14",
+      "nombre": "Diagnóstico: corte programado",
+      "prioridad": 120,
+      "si": {
+        "nivel_falla": "campus",
+        "mantenimiento": "si"
+      },
+      "entonces": {},
+      "diagnostico": "Corte programado por la Dirección de TI (no es una falla)",
+      "solucion": [
+        "Esperar a que termine el mantenimiento anunciado.",
+        "Si se extiende más de lo previsto, consultar a la Dirección de TI."
+      ],
+      "frecuencia": null
+    },
+    {
+      "id": "R15",
+      "nombre": "Diagnóstico: zona del laboratorio",
+      "prioridad": 110,
+      "si": {
+        "nivel_falla": "laboratorio",
+        "parte_lab": "zona"
+      },
+      "entonces": {},
+      "diagnostico": "Falla en el switch secundario o en el cableado que alimenta esa zona del laboratorio",
+      "solucion": [
+        "Ubicar el switch pequeño o la canaleta que da servicio a esa fila o mesa.",
+        "Verificar que el switch secundario tenga energía y luces en sus puertos.",
+        "Revisar el cable que une ese switch con el switch principal del laboratorio."
+      ],
+      "frecuencia": null
+    },
+    {
+      "id": "R16",
+      "nombre": "Diagnóstico: cable suelto",
+      "prioridad": 100,
+      "si": {
+        "capa_fisica": "falla_enlace_equipo",
+        "cable_suelto": "si"
+      },
+      "entonces": {},
+      "diagnostico": "Cable de red suelto o desconectado",
+      "solucion": [
+        "Conectar firmemente el cable en el CPU y en la roseta hasta oír el clic.",
+        "Si la pestaña del conector está rota, reemplazar el patch cord."
+      ],
+      "frecuencia": "alta"
+    },
+    {
+      "id": "R17",
+      "nombre": "Diagnóstico: patch cord dañado",
+      "prioridad": 100,
+      "si": {
+        "capa_fisica": "falla_enlace_equipo",
+        "cable_suelto": "no",
+        "otro_cable": "si"
+      },
+      "entonces": {},
+      "diagnostico": "Patch cord (cable de red) dañado",
+      "solucion": [
+        "Dejar instalado el cable que funcionó.",
+        "Desechar o etiquetar el cable dañado para que no se vuelva a usar."
+      ],
+      "frecuencia": null
+    },
+    {
+      "id": "R18",
+      "nombre": "Diagnóstico: punto de red dañado",
+      "prioridad": 100,
+      "si": {
+        "capa_fisica": "falla_enlace_equipo",
+        "otro_cable": "no",
+        "otro_punto": "si"
+      },
+      "entonces": {},
+      "diagnostico": "Punto de red (roseta) o cableado de pared defectuoso",
+      "solucion": [
+        "Dejar el equipo conectado al punto de red que funciona.",
+        "Reportar el punto dañado a la Dirección de TI para certificar o reponer el cableado."
+      ],
+      "frecuencia": null
+    },
+    {
+      "id": "R19",
+      "nombre": "Diagnóstico: tarjeta de red",
+      "prioridad": 100,
+      "si": {
+        "capa_fisica": "falla_enlace_equipo",
+        "otro_cable": "no",
+        "otro_punto": "no"
+      },
+      "entonces": {},
+      "diagnostico": "Tarjeta de red del equipo dañada o sin driver",
+      "solucion": [
+        "Revisar en el Administrador de dispositivos si la tarjeta aparece con advertencia.",
+        "Reinstalar o actualizar el driver de la tarjeta de red.",
+        "Si no se detecta, instalar una tarjeta de red USB o PCI de reemplazo."
+      ],
+      "frecuencia": null
+    },
+    {
+      "id": "R20",
+      "nombre": "Diagnóstico: adaptador deshabilitado y congelado",
+      "prioridad": 95,
+      "si": {
+        "nivel_falla": "equipo",
+        "adaptador": "no",
+        "congelado": "si"
+      },
+      "entonces": {},
+      "diagnostico": "Adaptador de red deshabilitado y guardado así por el software de congelamiento",
+      "solucion": [
+        "Descongelar el equipo (modo mantenimiento).",
+        "Habilitar el adaptador en ncpa.cpl → clic derecho sobre Ethernet → Habilitar.",
+        "Reiniciar y volver a congelar el equipo."
+      ],
+      "frecuencia": null
+    },
+    {
+      "id": "R21",
+      "nombre": "Diagnóstico: adaptador deshabilitado",
+      "prioridad": 95,
+      "si": {
+        "nivel_falla": "equipo",
+        "adaptador": "no",
+        "congelado": "no"
+      },
+      "entonces": {},
+      "diagnostico": "Adaptador de red deshabilitado manualmente",
+      "solucion": [
+        "Abrir ncpa.cpl → clic derecho sobre Ethernet → Habilitar.",
+        "Revisar si el usuario tiene permisos para deshabilitarlo y restringirlos si es necesario."
+      ],
+      "frecuencia": null
+    },
+    {
+      "id": "R22",
+      "nombre": "Diagnóstico: UPS apagado",
+      "prioridad": 100,
+      "si": {
+        "capa_fisica": "falla_switch",
+        "ups": "no"
+      },
+      "entonces": {},
+      "diagnostico": "Corte de energía en el gabinete: UPS o estabilizador apagado",
+      "solucion": [
+        "Encender el UPS o estabilizador y verificar que tenga carga.",
+        "Si no enciende, conectar el switch temporalmente a la red eléctrica y reportar el UPS."
+      ],
+      "frecuencia": null
+    },
+    {
+      "id": "R23",
+      "nombre": "Diagnóstico: tomacorriente",
+      "prioridad": 100,
+      "si": {
+        "capa_fisica": "falla_switch",
+        "ups": "si",
+        "otro_toma": "si"
+      },
+      "entonces": {},
+      "diagnostico": "Tomacorriente o regleta del gabinete dañados",
+      "solucion": [
+        "Dejar el switch conectado al tomacorriente que funciona.",
+        "Reportar la regleta o el tomacorriente dañado a mantenimiento."
+      ],
+      "frecuencia": null
+    },
+    {
+      "id": "R24",
+      "nombre": "Diagnóstico: fuente del switch",
+      "prioridad": 100,
+      "si": {
+        "capa_fisica": "falla_switch",
+        "ups": "si",
+        "otro_toma": "no",
+        "descarga": "no"
+      },
+      "entonces": {},
+      "diagnostico": "Fuente de poder del switch dañada",
+      "solucion": [
+        "Reemplazar el switch por uno de respaldo.",
+        "Reportar el equipo dañado a la Dirección de TI para garantía o reparación."
+      ],
+      "frecuencia": null
+    },
+    {
+      "id": "R25",
+      "nombre": "Diagnóstico: concesión DHCP atascada",
+      "prioridad": 90,
+      "si": {
+        "direccionamiento": "sin_dhcp",
+        "renovar": "ok"
+      },
+      "entonces": {},
+      "diagnostico": "Concesión DHCP vencida o atascada; se resolvió al renovar la IP",
+      "solucion": [
+        "La renovación ya solucionó el problema.",
+        "Si vuelve a ocurrir, revisar el tiempo de concesión en el servidor DHCP."
+      ],
+      "frecuencia": null
+    },
+    {
+      "id": "R26",
+      "nombre": "Diagnóstico: puerto sin DHCP",
+      "prioridad": 90,
+      "si": {
+        "nivel_falla": "equipo",
+        "direccionamiento": "sin_dhcp",
+        "renovar": "falla"
+      },
+      "entonces": {},
+      "diagnostico": "El puerto del switch no entrega DHCP al equipo (VLAN incorrecta o puerto bloqueado)",
+      "solucion": [
+        "Conectar el equipo a otro puerto del switch para confirmar.",
+        "Revisar en el switch administrable la VLAN del puerto y si tiene seguridad de puerto activada."
+      ],
+      "frecuencia": "baja"
+    },
+    {
+      "id": "R27",
+      "nombre": "Diagnóstico: ámbito DHCP agotado",
+      "prioridad": 90,
+      "si": {
+        "nivel_falla": "laboratorio",
+        "direccionamiento": "sin_dhcp",
+        "renovar": "falla",
+        "algunos_con_ip": "si"
+      },
+      "entonces": {},
+      "diagnostico": "Ámbito DHCP del laboratorio agotado: no quedan direcciones libres",
+      "solucion": [
+        "Revisar las concesiones activas del ámbito en el servidor DHCP.",
+        "Reducir el tiempo de concesión o ampliar el rango de direcciones."
+      ],
+      "frecuencia": null
+    },
+    {
+      "id": "R28",
+      "nombre": "Diagnóstico: DHCP no llega al laboratorio",
+      "prioridad": 90,
+      "si": {
+        "nivel_falla": "laboratorio",
+        "direccionamiento": "sin_dhcp",
+        "renovar": "falla",
+        "algunos_con_ip": "no"
+      },
+      "entonces": {},
+      "diagnostico": "Las solicitudes DHCP no salen del laboratorio (uplink, VLAN o relay DHCP mal configurados)",
+      "solucion": [
+        "Verificar el puerto uplink y la VLAN del switch del laboratorio.",
+        "Revisar la configuración del relay DHCP (ip helper) en el cuarto de comunicaciones del 2.º piso."
+      ],
+      "frecuencia": null
+    },
+    {
+      "id": "R29",
+      "nombre": "Diagnóstico: DHCP central",
+      "prioridad": 90,
+      "si": {
+        "nivel_falla": "campus",
+        "direccionamiento": "sin_dhcp",
+        "renovar": "falla"
+      },
+      "entonces": {},
+      "diagnostico": "Servidor DHCP central caído o inaccesible",
+      "solucion": [
+        "Escalar de inmediato a la Dirección de TI (afecta a todo el campus).",
+        "Revisar el servidor DHCP en el cuarto de comunicaciones del 2.º piso.",
+        "Mientras tanto, asignar IP estática temporal solo a equipos críticos."
+      ],
+      "frecuencia": null
+    },
+    {
+      "id": "R30",
+      "nombre": "Diagnóstico: IP estática duplicada",
+      "prioridad": 85,
+      "si": {
+        "direccionamiento": "ip_duplicada",
+        "ip_estatica": "si"
+      },
+      "entonces": {},
+      "diagnostico": "IP estática de este equipo duplicada con otro dispositivo",
+      "solucion": [
+        "Cambiar el equipo a 'Obtener una dirección IP automáticamente'.",
+        "Si necesita IP fija, solicitar una reserva DHCP en vez de configurarla a mano.",
+        "Recuerde que cada máquina del laboratorio tiene asignado su número (1 a 54) dentro de la subred."
+      ],
+      "frecuencia": "media"
+    },
+    {
+      "id": "R31",
+      "nombre": "Diagnóstico: estática dentro del rango DHCP",
+      "prioridad": 85,
+      "si": {
+        "direccionamiento": "ip_duplicada",
+        "ip_estatica": "no"
+      },
+      "entonces": {},
+      "diagnostico": "Otro dispositivo usa de forma manual una IP que también entrega el DHCP",
+      "solucion": [
+        "Identificar el dispositivo con 'arp -a' o en la tabla del switch.",
+        "Configurarlo por DHCP o excluir su IP del rango del servidor DHCP."
+      ],
+      "frecuencia": "media"
+    },
+    {
+      "id": "R32",
+      "nombre": "Diagnóstico: configuración manual errónea",
+      "prioridad": 80,
+      "si": {
+        "nivel_falla": "equipo",
+        "red_local": "falla",
+        "config_manual": "si"
+      },
+      "entonces": {},
+      "diagnostico": "IP estática con máscara o puerta de enlace incorrectas",
+      "solucion": [
+        "Comparar 'ipconfig /all' con un equipo vecino que funcione.",
+        "Volver a 'Obtener una dirección IP automáticamente'."
+      ],
+      "frecuencia": null
+    },
+    {
+      "id": "R33",
+      "nombre": "Diagnóstico: puerto con errores",
+      "prioridad": 80,
+      "si": {
+        "nivel_falla": "equipo",
+        "red_local": "falla",
+        "config_manual": "no"
+      },
+      "entonces": {},
+      "diagnostico": "Puerto del switch con errores o en una VLAN distinta a la del laboratorio",
+      "solucion": [
+        "Conectar el equipo a otro puerto del switch.",
+        "Revisar los contadores de errores y la VLAN del puerto en el switch administrable."
+      ],
+      "frecuencia": "baja"
+    },
+    {
+      "id": "R34",
+      "nombre": "Diagnóstico: uplink desconectado",
+      "prioridad": 80,
+      "si": {
+        "nivel_falla": "laboratorio",
+        "red_local": "falla",
+        "uplink_luz": "no"
+      },
+      "entonces": {},
+      "diagnostico": "Cable o fibra del uplink del laboratorio desconectado o dañado",
+      "solucion": [
+        "Revisar el cable o fibra que une el switch del laboratorio con la red de distribución.",
+        "Reemplazar el patch cord o el transceptor (SFP) del uplink.",
+        "Si el cable llega hasta el cuarto de comunicaciones del 2.º piso, revisar también ese extremo."
+      ],
+      "frecuencia": null
+    },
+    {
+      "id": "R35",
+      "nombre": "Diagnóstico: uplink mal configurado",
+      "prioridad": 80,
+      "si": {
+        "nivel_falla": "laboratorio",
+        "red_local": "falla",
+        "uplink_luz": "si"
+      },
+      "entonces": {},
+      "diagnostico": "Switch del laboratorio desconfigurado: uplink con VLAN o enlace troncal mal configurados",
+      "solucion": [
+        "Ingresar al switch administrable y verificar que el uplink esté como troncal y permita la VLAN (subred) del laboratorio.",
+        "Restaurar la última configuración respaldada del switch.",
+        "Reportar a la Dirección de TI si hubo cambios recientes en la configuración."
+      ],
+      "frecuencia": "alta"
+    },
+    {
+      "id": "R36",
+      "nombre": "Diagnóstico: núcleo de red",
+      "prioridad": 80,
+      "si": {
+        "nivel_falla": "campus",
+        "red_local": "falla"
+      },
+      "entonces": {},
+      "diagnostico": "Falla en el núcleo de la red del campus (switch core / router)",
+      "solucion": [
+        "Escalar a la Dirección de TI.",
+        "Revisar los equipos del cuarto de comunicaciones del 2.º piso, donde está toda la red."
+      ],
+      "frecuencia": null
+    },
+    {
+      "id": "R37",
+      "nombre": "Diagnóstico: firewall local",
+      "prioridad": 70,
+      "si": {
+        "nivel_falla": "equipo",
+        "salida_internet": "falla",
+        "intranet": "si",
+        "firewall_local": "si"
+      },
+      "entonces": {},
+      "diagnostico": "Firewall o antivirus del equipo bloqueando el tráfico saliente",
+      "solucion": [
+        "Restablecer la configuración del firewall de Windows a valores predeterminados.",
+        "Revisar las reglas del antivirus y volver a activarlo."
+      ],
+      "frecuencia": null
+    },
+    {
+      "id": "R38",
+      "nombre": "Diagnóstico: equipo bloqueado en la red",
+      "prioridad": 70,
+      "si": {
+        "nivel_falla": "equipo",
+        "salida_internet": "falla",
+        "intranet": "si",
+        "firewall_local": "no"
+      },
+      "entonces": {},
+      "diagnostico": "La IP o MAC del equipo está bloqueada en el firewall de la universidad",
+      "solucion": [
+        "Anotar el nombre del equipo, su IP y su MAC ('ipconfig /all').",
+        "Solicitar a la Dirección de TI que revise si el equipo está en una lista de bloqueo."
+      ],
+      "frecuencia": null
+    },
+    {
+      "id": "R39",
+      "nombre": "Diagnóstico: bloqueo por evaluación",
+      "prioridad": 70,
+      "si": {
+        "nivel_falla": "laboratorio",
+        "salida_internet": "falla",
+        "intranet": "si",
+        "examen": "si"
+      },
+      "entonces": {},
+      "diagnostico": "Internet bloqueado durante la evaluación (no es una falla)",
+      "solucion": [
+        "Confirmar con el docente el horario del bloqueo.",
+        "El acceso se restablece al terminar la evaluación."
+      ],
+      "frecuencia": null
+    },
+    {
+      "id": "R40",
+      "nombre": "Diagnóstico: ACL mal aplicada",
+      "prioridad": 70,
+      "si": {
+        "nivel_falla": "laboratorio",
+        "salida_internet": "falla",
+        "intranet": "si",
+        "examen": "no"
+      },
+      "entonces": {},
+      "diagnostico": "Regla de firewall o ACL bloqueando por error la salida del laboratorio",
+      "solucion": [
+        "Solicitar a la Dirección de TI revisar las reglas aplicadas a la VLAN del laboratorio.",
+        "Verificar si quedó activo un bloqueo de una evaluación anterior."
+      ],
+      "frecuencia": null
+    },
+    {
+      "id": "R41",
+      "nombre": "Diagnóstico: proveedor de internet",
+      "prioridad": 70,
+      "si": {
+        "nivel_falla": "campus",
+        "salida_internet": "falla",
+        "intranet": "si",
+        "wifi_falla": "si"
+      },
+      "entonces": {},
+      "diagnostico": "Caída del servicio del proveedor de internet (Claro / Movistar) o del firewall perimetral",
+      "solucion": [
+        "Confirmar con la Dirección de TI qué enlace está caído (Claro o Movistar).",
+        "Reportar la incidencia al proveedor con la hora de inicio.",
+        "Mientras tanto, la intranet sigue disponible porque la red interna funciona."
+      ],
+      "frecuencia": "media"
+    },
+    {
+      "id": "R42",
+      "nombre": "Diagnóstico: salida de la red cableada",
+      "prioridad": 70,
+      "si": {
+        "nivel_falla": "campus",
+        "salida_internet": "falla",
+        "intranet": "si",
+        "wifi_falla": "no"
+      },
+      "entonces": {},
+      "diagnostico": "Falla en el router o firewall que da salida a la red cableada de los laboratorios",
+      "solucion": [
+        "Informar a la Dirección de TI que el Wi-Fi funciona pero la red cableada no.",
+        "Revisar en el cuarto de comunicaciones del 2.º piso las rutas y reglas del firewall para las subredes de los laboratorios."
+      ],
+      "frecuencia": null
+    },
+    {
+      "id": "R43",
+      "nombre": "Diagnóstico: DNS bloqueado",
+      "prioridad": 60,
+      "si": {
+        "resolucion_nombres": "falla",
+        "dns_publico": "no"
+      },
+      "entonces": {},
+      "diagnostico": "Un firewall está bloqueando las consultas DNS (puerto 53)",
+      "solucion": [
+        "Reportar a la Dirección de TI que ningún servidor DNS responde desde el equipo.",
+        "Revisar el firewall local por si bloquea el puerto 53."
+      ],
+      "frecuencia": null
+    },
+    {
+      "id": "R44",
+      "nombre": "Diagnóstico: DNS manual incorrecto",
+      "prioridad": 60,
+      "si": {
+        "resolucion_nombres": "falla",
+        "dns_publico": "si",
+        "dns_manual": "si"
+      },
+      "entonces": {},
+      "diagnostico": "DNS configurado manualmente con un servidor que no responde",
+      "solucion": [
+        "Cambiar a 'Obtener la dirección del servidor DNS automáticamente'.",
+        "Ejecutar 'ipconfig /flushdns'."
+      ],
+      "frecuencia": null
+    },
+    {
+      "id": "R45",
+      "nombre": "Diagnóstico: DNS de la universidad",
+      "prioridad": 60,
+      "si": {
+        "resolucion_nombres": "falla",
+        "dns_publico": "si",
+        "dns_manual": "no"
+      },
+      "entonces": {},
+      "diagnostico": "Servidor DNS de la universidad caído o sin respuesta",
+      "solucion": [
+        "Reportar el servidor DNS a la Dirección de TI.",
+        "Como medida temporal, configurar un DNS público en los equipos críticos."
+      ],
+      "frecuencia": null
+    },
+    {
+      "id": "R46",
+      "nombre": "Diagnóstico: proxy manual",
+      "prioridad": 50,
+      "si": {
+        "resolucion_nombres": "ok",
+        "error_proxy": "si",
+        "proxy_manual": "si"
+      },
+      "entonces": {},
+      "diagnostico": "Proxy manual configurado en Windows (configuración antigua o malware)",
+      "solucion": [
+        "Desactivar el proxy manual en Configuración → Red e Internet → Proxy.",
+        "Ejecutar 'netsh winhttp reset proxy' y un análisis antivirus."
+      ],
+      "frecuencia": null
+    },
+    {
+      "id": "R47",
+      "nombre": "Diagnóstico: proxy del navegador",
+      "prioridad": 50,
+      "si": {
+        "resolucion_nombres": "ok",
+        "error_proxy": "si",
+        "proxy_manual": "no"
+      },
+      "entonces": {},
+      "diagnostico": "El navegador o una extensión fuerza un proxy propio",
+      "solucion": [
+        "Revisar la configuración de proxy del navegador (Firefox tiene la suya).",
+        "Desactivar extensiones de VPN o proxy."
+      ],
+      "frecuencia": null
+    },
+    {
+      "id": "R48",
+      "nombre": "Diagnóstico: pila CMOS",
+      "prioridad": 45,
+      "si": {
+        "resolucion_nombres": "ok",
+        "error_certificado": "si",
+        "hora_reinicio": "si"
+      },
+      "entonces": {},
+      "diagnostico": "Pila CMOS de la placa base agotada (la hora se pierde al reiniciar)",
+      "solucion": [
+        "Reemplazar la pila CR2032 de la placa base.",
+        "Ajustar la fecha y hora en la BIOS y en Windows."
+      ],
+      "frecuencia": null
+    },
+    {
+      "id": "R49",
+      "nombre": "Diagnóstico: sincronización de hora",
+      "prioridad": 45,
+      "si": {
+        "resolucion_nombres": "ok",
+        "error_certificado": "si",
+        "hora_reinicio": "no"
+      },
+      "entonces": {},
+      "diagnostico": "Sincronización automática de hora (NTP) desactivada",
+      "solucion": [
+        "Activar 'Establecer la hora automáticamente' en Configuración → Hora.",
+        "Ejecutar 'w32tm /resync' como administrador."
+      ],
+      "frecuencia": null
+    },
+    {
+      "id": "R50",
+      "nombre": "Diagnóstico: filtro de contenidos",
+      "prioridad": 40,
+      "si": {
+        "resolucion_nombres": "ok",
+        "sitio_bloqueado": "si"
+      },
+      "entonces": {},
+      "diagnostico": "El sitio está bloqueado por la política de filtrado de la universidad (no es una falla)",
+      "solucion": [
+        "Si el sitio es necesario para una clase, solicitar el desbloqueo a la Dirección de TI."
+      ],
+      "frecuencia": null
+    },
+    {
+      "id": "R51",
+      "nombre": "Diagnóstico: proceso que consume la red",
+      "prioridad": 30,
+      "si": {
+        "resolucion_nombres": "ok",
+        "lentitud": "si",
+        "nivel_falla": "equipo",
+        "proceso_red": "si"
+      },
+      "entonces": {},
+      "diagnostico": "Un proceso consume el ancho de banda del equipo (actualizaciones, descargas o malware)",
+      "solucion": [
+        "Identificar el proceso en el Administrador de tareas y pausarlo o cerrarlo.",
+        "Si es desconocido, ejecutar un análisis antivirus."
+      ],
+      "frecuencia": null
+    },
+    {
+      "id": "R52",
+      "nombre": "Diagnóstico: velocidad de la tarjeta",
+      "prioridad": 30,
+      "si": {
+        "resolucion_nombres": "ok",
+        "lentitud": "si",
+        "nivel_falla": "equipo",
+        "proceso_red": "no"
+      },
+      "entonces": {},
+      "diagnostico": "La tarjeta de red negocia a baja velocidad (10/100 Mbps) o tiene el driver desactualizado",
+      "solucion": [
+        "Revisar la velocidad del enlace en ncpa.cpl → Ethernet → Estado.",
+        "Cambiar el patch cord (un cable dañado reduce la velocidad) y actualizar el driver."
+      ],
+      "frecuencia": null
+    },
+    {
+      "id": "R53",
+      "nombre": "Diagnóstico: uso masivo",
+      "prioridad": 30,
+      "si": {
+        "resolucion_nombres": "ok",
+        "lentitud": "si",
+        "nivel_falla": "laboratorio",
+        "uso_masivo": "si"
+      },
+      "entonces": {},
+      "diagnostico": "Saturación del ancho de banda del laboratorio por uso masivo",
+      "solucion": [
+        "Pedir que se pausen descargas y videos que no sean de la clase.",
+        "Solicitar a la Dirección de TI aplicar control de ancho de banda (QoS)."
+      ],
+      "frecuencia": null
+    },
+    {
+      "id": "R54",
+      "nombre": "Diagnóstico: bucle de red",
+      "prioridad": 30,
+      "si": {
+        "resolucion_nombres": "ok",
+        "lentitud": "si",
+        "nivel_falla": "laboratorio",
+        "uso_masivo": "no"
+      },
+      "entonces": {},
+      "diagnostico": "Posible bucle de red o tormenta de broadcast en el switch del laboratorio",
+      "solucion": [
+        "Buscar cables conectados con ambos extremos al mismo switch.",
+        "Revisar si las luces del switch parpadean todas al mismo ritmo, señal de tormenta de broadcast."
+      ],
+      "frecuencia": null
+    },
+    {
+      "id": "R55",
+      "nombre": "Diagnóstico: horas pico",
+      "prioridad": 30,
+      "si": {
+        "resolucion_nombres": "ok",
+        "lentitud": "si",
+        "nivel_falla": "campus",
+        "hora_pico": "si"
+      },
+      "entonces": {},
+      "diagnostico": "Saturación del enlace a internet del campus en horas pico",
+      "solucion": [
+        "Reportar a la Dirección de TI para evaluar ampliar el ancho de banda contratado."
+      ],
+      "frecuencia": null
+    },
+    {
+      "id": "R56",
+      "nombre": "Diagnóstico: proveedor lento",
+      "prioridad": 30,
+      "si": {
+        "resolucion_nombres": "ok",
+        "lentitud": "si",
+        "nivel_falla": "campus",
+        "hora_pico": "no"
+      },
+      "entonces": {},
+      "diagnostico": "Degradación del servicio del proveedor de internet (Claro / Movistar)",
+      "solucion": [
+        "Hacer pruebas de velocidad en distintos horarios y guardarlas como evidencia.",
+        "Reportar al ISP a través de la Dirección de TI."
+      ],
+      "frecuencia": null
+    },
+    {
+      "id": "R57",
+      "nombre": "Diagnóstico: sin falla de red",
+      "prioridad": 10,
+      "si": {
+        "resolucion_nombres": "ok",
+        "error_proxy": "no",
+        "error_certificado": "no",
+        "sitio_bloqueado": "no",
+        "lentitud": "no"
+      },
+      "entonces": {},
+      "diagnostico": "No se detecta falla de conectividad; el problema es de la aplicación o del sitio web",
+      "solucion": [
+        "Probar con otro navegador o en modo incógnito.",
+        "Verificar si el sitio está caído desde otro equipo o red."
+      ],
+      "frecuencia": null
+    },
+    {
+      "id": "R58",
+      "nombre": "Diagnóstico: switch restringe al equipo",
+      "prioridad": 75,
+      "si": {
+        "nivel_falla": "equipo",
+        "salida_internet": "falla",
+        "intranet": "no"
+      },
+      "entonces": {},
+      "diagnostico": "El switch administrable restringe a este equipo (no llega ni a la intranet ni a internet)",
+      "solucion": [
+        "Conectar el equipo en el puerto de una máquina vecina que funcione.",
+        "Si así funciona, revisar en el switch administrable la configuración de su puerto."
+      ],
+      "frecuencia": "baja"
+    },
+    {
+      "id": "R59",
+      "nombre": "Diagnóstico: switch del laboratorio desconfigurado",
+      "prioridad": 75,
+      "si": {
+        "nivel_falla": "laboratorio",
+        "salida_internet": "falla",
+        "intranet": "no"
+      },
+      "entonces": {},
+      "diagnostico": "Switch administrable del laboratorio desconfigurado (sin intranet ni internet)",
+      "solucion": [
+        "Ingresar al switch administrable del laboratorio y revisar VLAN, uplink y rutas de su subred.",
+        "Restaurar la última configuración respaldada del switch.",
+        "Si no se resuelve, revisar el enlace en el cuarto de comunicaciones del 2.º piso."
+      ],
+      "frecuencia": "alta"
+    },
+    {
+      "id": "R60",
+      "nombre": "Diagnóstico: cuarto de comunicaciones",
+      "prioridad": 75,
+      "si": {
+        "nivel_falla": "campus",
+        "salida_internet": "falla",
+        "intranet": "no"
+      },
+      "entonces": {},
+      "diagnostico": "Falla en el cuarto de comunicaciones del 2.º piso: sin intranet ni internet en todo el campus",
+      "solucion": [
+        "Escalar de inmediato a la Dirección de TI.",
+        "Revisar energía, switch core y firewall en el cuarto de comunicaciones del 2.º piso."
+      ],
+      "frecuencia": null
+    },
+    {
+      "id": "R61",
+      "nombre": "Diagnóstico: equipos quemados",
+      "prioridad": 100,
+      "si": {
+        "capa_fisica": "falla_switch",
+        "ups": "si",
+        "otro_toma": "no",
+        "descarga": "si"
+      },
+      "entonces": {},
+      "diagnostico": "Switch (y posiblemente otros equipos del laboratorio) quemados por una descarga eléctrica",
+      "solucion": [
+        "Reemplazar el switch por uno de respaldo.",
+        "Revisar las tarjetas de red y fuentes de los equipos del laboratorio.",
+        "Reportar a la Dirección de TI y a mantenimiento eléctrico para revisar la instalación."
+      ],
+      "frecuencia": null
+    }
+  ]
+}
